@@ -103,7 +103,7 @@ def shop(player: Player):
         # ----------------------------------------------------
         # CHOICE 1: WEIGHTED ROCK
         # ----------------------------------------------------
-        if player_store_choice:
+        if player_store_choice == "1":
 
             # First, check whether the player already owns it.
             if player.has_weighted_rock:
@@ -191,7 +191,7 @@ def shop(player: Player):
         # ----------------------------------------------------
         # CHOICE 4: CROWN OF THE THREE HANDS
         # ----------------------------------------------------
-        elif player_store_choice:
+        elif player_store_choice == "4":
 
             # Check whether the player already owns the crown.
             if player.has_crown:

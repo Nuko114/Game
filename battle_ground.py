@@ -266,12 +266,12 @@ def rps(player: Player, enemy: Enemy) -> int:
 
     # Ask the player to choose Rock, Paper, or Scissors.
     print(RPS_MESSAGE)
-    player_rps_choice = input()
+    player_rps_choice = int(input())
 
     # Validate the player's choice.
     while player_rps_choice not in VALID_RPS_CHOICES:
         print(RPS_REPEAT_MESSAGE)
-        player_rps_choice = input(player_rps_choice)
+        player_rps_choice = (player_rps_choice)
 
     # The player's input is currently a string.
     # Convert it to an integer.
@@ -283,8 +283,8 @@ def rps(player: Player, enemy: Enemy) -> int:
 
     # Determine who won the round.
     rps_outcome = determine_rps_winner(
-    player_rps_choice,
-    enemy_rps_choice 
+        player_rps_choice,
+        enemy_rps_choice 
     )
 
     return rps_outcome
@@ -430,7 +430,7 @@ def battle(player: Player):
         defeat()
 
     elif winner == "player":
-        victory(player, Enemy)
+        victory(player, enemy)
 
     # Pause before returning to town.
     input("Press Enter to continue...")

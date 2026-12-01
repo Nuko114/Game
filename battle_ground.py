@@ -51,14 +51,14 @@ def check_if_win_or_dead(
     # If the enemy has no health left,
     # the player won.
     # HINT: look at what attributes the enemy has
-    if enemy.health >= 0:
+    if enemy.health <= 0:
         fights_over = True
         winner = "player"
 
     # Otherwise, if the player has no health left,
     # the enemy won.
     # HINT: look at what attributes the player has
-    elif player.health >= 0:
+    elif player.health <= 0:
         fights_over = True
         winner = "enemy"
 
@@ -96,8 +96,9 @@ def fight_or_run(player: Player, enemy: Enemy) -> str:
     # Replace ~ENEMYNAME~ with the enemy's name.
     # Replace ~HEALTH~ with the player's current health as a string.
     # my_string.replace("old text", "new text")
-    fight_message = FIGHT_RUN_MESSAGE
     fight_message = fight_message.replace("~ENEMYNAME~", enemy.name)
+    fight_message = fight_message.replace("~HEALTH~", str(player.health))
+    print(fight_message)
 
     # Ask the player whether they want to fight or run.
     fight_run_choice = input()
@@ -208,7 +209,7 @@ def handle_outcome(
 
     # Outcome 1 means the player won the RPS round.
     # HINT: rps_outcome is an integer: 1 = player wins, 2 = enemy wins, 3 = draw.
-    if rps_outcome:
+    if rps_outcome == 1:
 
         # Generate damage using the player's damage range.
         dmg_amount = random.randint(
@@ -266,12 +267,12 @@ def rps(player: Player, enemy: Enemy) -> int:
 
     # Ask the player to choose Rock, Paper, or Scissors.
     print(RPS_MESSAGE)
-    player_rps_choice = int(input())
+    player_rps_choice = input()
 
     # Validate the player's choice.
     while player_rps_choice not in VALID_RPS_CHOICES:
         print(RPS_REPEAT_MESSAGE)
-        player_rps_choice = (player_rps_choice)
+        player_rps_choice = input()
 
     # The player's input is currently a string.
     # Convert it to an integer.
@@ -426,7 +427,7 @@ def battle(player: Player):
             input("Press Enter to continue...")
 
     # Handle the final result.
-    if winner == "Enemy":
+    if winner == "enemy":
         defeat()
 
     elif winner == "player":

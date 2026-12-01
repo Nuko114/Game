@@ -163,7 +163,7 @@ def wizard_reroll(player_name: str) -> dict[str, int]:
         
 
         # Ask the player whether they want to keep or reroll.
-        print("")
+        print("Enter 1 if you want to keep these stats, 2 to reroll.")
         choice = input()
 
 

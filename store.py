@@ -223,8 +223,8 @@ def shop(player: Player):
         # ----------------------------------------------------
         # CHOICE 5: LEAVE
         # ----------------------------------------------------
-        elif player_store_choice == "5":
-            print("You leave the shop.")
+        if player_store_choice == "5":
+            print("You left the shop.")
             still_shopping = False
 
         # Pause only if the player is staying in the store.

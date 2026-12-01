@@ -160,10 +160,12 @@ def wizard_reroll(player_name: str) -> dict[str, int]:
         # Display the current stats.
         display_stats(stats)
 
-        print(f"\nLetters remaining: {letters_remaining}")
+        
 
         # Ask the player whether they want to keep or reroll.
+        print("")
         choice = input()
+
 
         # Validate the player's choice.
         while choice not in VALID_WIZARD_CHOICES:

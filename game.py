@@ -17,6 +17,7 @@ from town import chose_what_to_do
 from store import shop
 from inn import rest
 from battle_ground import battle
+from battle_ground import boss_battle
 
 
 def you_win(player: Player):
@@ -41,6 +42,8 @@ def main():
             battle(player)
         elif game_state == "3": 
             rest(player)
+        elif game_state == "4":
+            boss_battle(player)
         elif game_state == "exit": 
             print("Thanks for playing. Sorry to see you leave!")
             input("Press Enter to exit...")

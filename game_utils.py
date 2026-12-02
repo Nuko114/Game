@@ -18,12 +18,18 @@ class Player:
         self.has_paper_armor = False
         self.has_sharpened_scissors = False
         self.has_crown = False
+        self.healing_potions = 0
+        self.poison_potions = 0
+        self.bosses_defeated = 0
 
     def take_damage(self, dmg:int):
         self.health -= dmg
 
     def refill_health(self):
         self.health = self.max_health
+
+    def heal(self, amount: int):
+        self.health = min(self.max_health, self.health + amount)
 
     def pay_gold(self, price:int):
         self.money -= price

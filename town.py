@@ -52,7 +52,7 @@ def display_stats(player: Player):
     #
     # HINT:
     # Use "or" to check the player's item attributes.
-    if (player.has_weighted_rock or player.has_paper_armor or player.has_sharpened_scissors or player.has_crown):
+    if (player.has_weighted_rock or player.has_paper_armor or player.has_sharpened_scissors or player.has_crown or player.healing_potions > 0 or player.poison_potions > 0):
         print("\nINVENTORY:")
 
         # Check each item separately.
@@ -69,6 +69,12 @@ def display_stats(player: Player):
 
         if player.has_crown:
             print("- Crown of the Three Hands")
+
+        if player.healing_potions > 0:
+            print(f"- Healing Potion x{player.healing_potions}")
+
+        if player.poison_potions > 0:
+            print(f"- Poison Potion x{player.poison_potions}")
 
     # Pause before returning to the town menu.
     input("\nPress Enter to continue...")
@@ -96,6 +102,7 @@ def chose_what_to_do(player: Player) -> str:
         - "1" for shopping
         - "2" for fighting
         - "3" for resting
+        - "4" for the boss fight
         - "exit" for quitting
     """
 

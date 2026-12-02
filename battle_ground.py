@@ -654,7 +654,11 @@ def boss_battle(player: Player):
     player.money += reward
     player.bosses_defeated += 1
 
+    digit = random.randint(0, 9)
+    player.boss_codes.append(digit)
+
     print(f"You earned {reward} gold!")
-    print(f"Your number is {random.randint(0, 9)}")
+    print(f"As {enemy.name} falls, they whisper a number: {digit}")
+    print("You sense this number is part of a greater secret...")
 
     input("Press Enter to continue...")

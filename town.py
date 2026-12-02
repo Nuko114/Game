@@ -103,6 +103,8 @@ def chose_what_to_do(player: Player) -> str:
         - "2" for fighting
         - "3" for resting
         - "4" for the boss fight
+        - "5" to save the game
+        - "6" to load a saved game
         - "exit" for quitting
     """
 

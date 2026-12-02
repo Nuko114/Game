@@ -82,6 +82,8 @@ Enter "1" for shopping
 Enter "2" for fighting
 Enter "3" for sleep
 Enter "4" for the boss fight
+Enter "5" to save your game
+Enter "6" to load a saved game
 Or type "exit" if you are done with this nonsense!
 
 """
@@ -91,6 +93,8 @@ VALID_MAIN_CHOICES = [
     "2",
     "3",
     "4",
+    "5",
+    "6",
     "exit",
 ]
 
@@ -100,6 +104,8 @@ Enter "1" for shopping
 Enter "2" for fighting
 Enter "3" for sleep
 Enter "4" for the boss fight
+Enter "5" to save your game
+Enter "6" to load a saved game
 Or type "exit" if you are done with this nonsense!
 
 """
@@ -190,8 +196,9 @@ Enter "3" for Sharpened Scissors        - {SCISSORS_PRICE} gold
 Enter "4" for Healing Potion            - {HEALING_POTION_PRICE} gold
 Enter "5" for Poison Potion             - {POISON_POTION_PRICE} gold
 Enter "6" for Crown of the Three Hands  - {CROWN_PRICE} gold
+Enter "7" for the Vault                 - requires 3-digit code
 
-Enter "7" to leave the shop
+Enter "8" to leave the shop
 
 """
 
@@ -203,6 +210,7 @@ VALID_STORE_CHOICES = [
     "5",
     "6",
     "7",
+    "8",
 ]
 
 STORE_REPEAT_MESSAGE = """\
@@ -214,6 +222,7 @@ Enter "3" for Sharpened Scissors
 Enter "4" for Healing Potion
 Enter "5" for Poison Potion
 Enter "6" for Crown of the Three Hands
-Enter "7" to leave the shop
+Enter "7" for the Vault
+Enter "8" to leave the shop
 
 """

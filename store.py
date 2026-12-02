@@ -101,6 +101,27 @@ def shop(player: Player):
                 print("You do not have enough gold.")
 
         elif choice == "7":
+            # Vault: requires the 3 digits given by the bosses (in order)
+            if player.vault_unlocked:
+                print("You have already unlocked the vault.")
+            elif len(player.boss_codes) < 3:
+                print("The vault is sealed. You need three numbers from the bosses.")
+                print(f"You currently have {len(player.boss_codes)} of 3 numbers.")
+            else:
+                print("The vault stands before you. Enter the 3-digit code:")
+                code_input = input().strip()
+                correct_code = "".join(str(d) for d in player.boss_codes)
+                if code_input == correct_code:
+                    player.money += 1_000_000
+                    player.vault_unlocked = True
+                    print("The vault opens with a heavy click!")
+                    print("Inside you find a mountain of gold!")
+                    print("You received 1,000,000 gold!")
+                    print(f"You now have {player.money} gold.")
+                else:
+                    print("Incorrect code. The vault remains locked.")
+
+        elif choice == "8":
             print("You left the shop.")
             still_shopping = False
 

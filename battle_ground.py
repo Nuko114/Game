@@ -7,6 +7,7 @@ import sys
 import random
 
 from game_utils import Player, Enemy
+import music
 from text import (
     FIGHT_RUN_MESSAGE,
     VALID_FIGHT_RUN_CHOICES,
@@ -429,6 +430,8 @@ def battle(player: Player):
         input("Press Enter to continue...")
         return
 
+    music.stop()
+
     fights_over = False
     winner = ""
     poison_rounds_remaining = 0
@@ -550,6 +553,8 @@ def boss_battle(player: Player):
         flee()
         input("Press Enter to continue...")
         return
+
+    music.stop()
 
     fights_over = False
     winner = ""

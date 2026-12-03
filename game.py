@@ -22,7 +22,7 @@ def you_win(player: Player):
     print("You obtained the Crown of the Three Hands!")
     print("You win the game!")
     input("Press Enter to exit...")
-    exit()
+    sys.exit()
 
 
 def main():
@@ -53,18 +53,23 @@ def main():
 
         if game_state == "1":
             shop(player)
+
         elif game_state == "2":
             battle(player)
+
         elif game_state == "3":
             rest(player)
+
         elif game_state == "4":
             boss_battle(player)
+
         elif game_state == "5":
             if save_game(player):
                 print("Game saved successfully!")
             else:
                 print("Failed to save the game.")
             input("Press Enter to continue...")
+
         elif game_state == "6":
             loaded = load_game()
             if loaded is None:
@@ -73,6 +78,7 @@ def main():
                 player = loaded
                 print(f"Loaded save for {player.name}.")
             input("Press Enter to continue...")
+
         elif game_state == "exit":
             print("Thanks for playing. Sorry to see you leave!")
             input("Press Enter to exit...")

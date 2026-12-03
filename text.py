@@ -6,6 +6,9 @@ from constants import (
     CROWN_PRICE,
     HEALING_POTION_PRICE,
     POISON_POTION_PRICE,
+    IRON_BLADE_PRICE,
+    WAR_HAMMER_PRICE,
+    SHADOW_DAGGER_PRICE,
 )
 
 ###############################################
@@ -195,10 +198,13 @@ Enter "2" for Paper Armor               - {PAPER_PRICE} gold
 Enter "3" for Sharpened Scissors        - {SCISSORS_PRICE} gold
 Enter "4" for Healing Potion            - {HEALING_POTION_PRICE} gold
 Enter "5" for Poison Potion             - {POISON_POTION_PRICE} gold
-Enter "6" for Crown of the Three Hands  - {CROWN_PRICE} gold
-Enter "7" for the Vault                 - requires 3-digit code
+Enter "6" for Iron Blade                - {IRON_BLADE_PRICE} gold
+Enter "7" for War Hammer                - {WAR_HAMMER_PRICE} gold
+Enter "8" for Shadow Dagger             - {SHADOW_DAGGER_PRICE} gold
+Enter "9" for Crown of the Three Hands  - {CROWN_PRICE} gold
+Enter "10" for the Vault                - requires 3-digit code
 
-Enter "8" to leave the shop
+Enter "11" to leave the shop
 
 """
 
@@ -211,6 +217,9 @@ VALID_STORE_CHOICES = [
     "6",
     "7",
     "8",
+    "9",
+    "10",
+    "11",
 ]
 
 STORE_REPEAT_MESSAGE = """\
@@ -221,8 +230,11 @@ Enter "2" for Paper Armor
 Enter "3" for Sharpened Scissors
 Enter "4" for Healing Potion
 Enter "5" for Poison Potion
-Enter "6" for Crown of the Three Hands
-Enter "7" for the Vault
-Enter "8" to leave the shop
+Enter "6" for Iron Blade
+Enter "7" for War Hammer
+Enter "8" for Shadow Dagger
+Enter "9" for Crown of the Three Hands
+Enter "10" for the Vault
+Enter "11" to leave the shop
 
 """

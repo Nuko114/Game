@@ -18,6 +18,9 @@ from constants import (
     HEALING_POTION_PRICE,
     POISON_POTION_PRICE,
     CROWN_PRICE,
+    IRON_BLADE_PRICE,
+    WAR_HAMMER_PRICE,
+    SHADOW_DAGGER_PRICE,
 )
 
 
@@ -89,6 +92,39 @@ def shop(player: Player):
                 print("You do not have enough gold.")
 
         elif choice == "6":
+            if player.has_iron_blade:
+                print("You already own an Iron Blade!")
+            elif player.money >= IRON_BLADE_PRICE:
+                player.pay_gold(IRON_BLADE_PRICE)
+                player.has_iron_blade = True
+                print("\033[95mYou bought an Iron Blade!\033[0m")
+                print("This slashing weapon can inflict Bleed on enemies.")
+            else:
+                print("You do not have enough gold.")
+
+        elif choice == "7":
+            if player.has_war_hammer:
+                print("You already own a War Hammer!")
+            elif player.money >= WAR_HAMMER_PRICE:
+                player.pay_gold(WAR_HAMMER_PRICE)
+                player.has_war_hammer = True
+                print("You bought a War Hammer!")
+                print("This blunt weapon hits harder.")
+            else:
+                print("You do not have enough gold.")
+
+        elif choice == "8":
+            if player.has_shadow_dagger:
+                print("You already own a Shadow Dagger!")
+            elif player.money >= SHADOW_DAGGER_PRICE:
+                player.pay_gold(SHADOW_DAGGER_PRICE)
+                player.has_shadow_dagger = True
+                print("\033[95mYou bought a Shadow Dagger!\033[0m")
+                print("This special weapon increases your minimum damage.")
+            else:
+                print("You do not have enough gold.")
+
+        elif choice == "9":
             if player.has_crown:
                 print("You already have the Crown of the Three Hands!")
             elif player.money >= CROWN_PRICE:
@@ -100,7 +136,7 @@ def shop(player: Player):
             else:
                 print("You do not have enough gold.")
 
-        elif choice == "7":
+        elif choice == "10":
             # Vault: requires the 3 digits given by the bosses (in order)
             if player.vault_unlocked:
                 print("You have already unlocked the vault.")
@@ -121,7 +157,7 @@ def shop(player: Player):
                 else:
                     print("Incorrect code. The vault remains locked.")
 
-        elif choice == "8":
+        elif choice == "11":
             print("You left the shop.")
             still_shopping = False
 

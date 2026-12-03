@@ -30,6 +30,12 @@ class Player:
         self.boss_codes = []  # digits received from defeated bosses (in order)
         self.vault_unlocked = False
 
+        # New weapons
+        self.has_iron_blade = False
+        self.has_war_hammer = False
+        self.has_shadow_dagger = False
+        self.equipped_weapon = "none"  # "none", "iron_blade", "war_hammer", "shadow_dagger"
+
     def take_damage(self, dmg:int):
         self.health -= dmg
 
@@ -69,6 +75,10 @@ class Player:
             "bosses_defeated": self.bosses_defeated,
             "boss_codes": list(self.boss_codes),
             "vault_unlocked": self.vault_unlocked,
+            "has_iron_blade": self.has_iron_blade,
+            "has_war_hammer": self.has_war_hammer,
+            "has_shadow_dagger": self.has_shadow_dagger,
+            "equipped_weapon": self.equipped_weapon,
         }
 
     @classmethod
@@ -91,6 +101,10 @@ class Player:
         player.bosses_defeated = data.get("bosses_defeated", 0)
         player.boss_codes = list(data.get("boss_codes", []))
         player.vault_unlocked = data.get("vault_unlocked", False)
+        player.has_iron_blade = data.get("has_iron_blade", False)
+        player.has_war_hammer = data.get("has_war_hammer", False)
+        player.has_shadow_dagger = data.get("has_shadow_dagger", False)
+        player.equipped_weapon = data.get("equipped_weapon", "none")
         return player
 
 

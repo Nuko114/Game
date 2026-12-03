@@ -52,7 +52,9 @@ def display_stats(player: Player):
     #
     # HINT:
     # Use "or" to check the player's item attributes.
-    if (player.has_weighted_rock or player.has_paper_armor or player.has_sharpened_scissors or player.has_crown or player.healing_potions > 0 or player.poison_potions > 0):
+    if (player.has_weighted_rock or player.has_paper_armor or player.has_sharpened_scissors or player.has_crown
+            or player.healing_potions > 0 or player.poison_potions > 0
+            or player.has_iron_blade or player.has_war_hammer or player.has_shadow_dagger):
         print("\nINVENTORY:")
 
         # Check each item separately.
@@ -66,6 +68,18 @@ def display_stats(player: Player):
 
         if player.has_sharpened_scissors:
             print("- Sharpened Scissors")
+
+        if player.has_iron_blade:
+            equipped = " (equipped)" if player.equipped_weapon == "iron_blade" else ""
+            print(f"- \033[95mIron Blade\033[0m{equipped}")
+
+        if player.has_war_hammer:
+            equipped = " (equipped)" if player.equipped_weapon == "war_hammer" else ""
+            print(f"- War Hammer{equipped}")
+
+        if player.has_shadow_dagger:
+            equipped = " (equipped)" if player.equipped_weapon == "shadow_dagger" else ""
+            print(f"- \033[95mShadow Dagger\033[0m{equipped}")
 
         if player.has_crown:
             print("- Crown of the Three Hands")

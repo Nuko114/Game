@@ -15,7 +15,16 @@ from text import (
     VALID_RPS_CHOICES,
     RPS_REPEAT_MESSAGE,
 )
-from constants import RPS_MAP
+from constants import (
+    RPS_MAP,
+    HEALING_POTION_HEAL,
+    POISON_POTION_DAMAGE,
+    POISON_POTION_ROUNDS,
+    BOSS_REGULAR_REWARD_LOW,
+    BOSS_REGULAR_REWARD_HIGH,
+    FINAL_BOSS_REWARD_LOW,
+    FINAL_BOSS_REWARD_HIGH,
+)
 
 
 #######################################################
@@ -51,14 +60,14 @@ def check_if_win_or_dead(
     # If the enemy has no health left,
     # the player won.
     # HINT: look at what attributes the enemy has
-    if enemy.health >= 0:
+    if enemy.health <= 0:
         fights_over = True
         winner = "player"
 
     # Otherwise, if the player has no health left,
     # the enemy won.
     # HINT: look at what attributes the player has
-    elif player.health >= 0:
+    elif player.health <= 0:
         fights_over = True
         winner = "enemy"
 
@@ -96,8 +105,9 @@ def fight_or_run(player: Player, enemy: Enemy) -> str:
     # Replace ~ENEMYNAME~ with the enemy's name.
     # Replace ~HEALTH~ with the player's current health as a string.
     # my_string.replace("old text", "new text")
-    fight_message = FIGHT_RUN_MESSAGE
     fight_message = fight_message.replace("~ENEMYNAME~", enemy.name)
+    fight_message = fight_message.replace("~HEALTH~", str(player.health))
+    print(fight_message)
 
     # Ask the player whether they want to fight or run.
     fight_run_choice = input()
@@ -208,7 +218,7 @@ def handle_outcome(
 
     # Outcome 1 means the player won the RPS round.
     # HINT: rps_outcome is an integer: 1 = player wins, 2 = enemy wins, 3 = draw.
-    if rps_outcome:
+    if rps_outcome == 1:
 
         # Generate damage using the player's damage range.
         dmg_amount = random.randint(
@@ -266,12 +276,12 @@ def rps(player: Player, enemy: Enemy) -> int:
 
     # Ask the player to choose Rock, Paper, or Scissors.
     print(RPS_MESSAGE)
-    player_rps_choice = int(input())
+    player_rps_choice = input()
 
     # Validate the player's choice.
     while player_rps_choice not in VALID_RPS_CHOICES:
         print(RPS_REPEAT_MESSAGE)
-        player_rps_choice = (player_rps_choice)
+        player_rps_choice = input()
 
     # The player's input is currently a string.
     # Convert it to an integer.
@@ -354,33 +364,57 @@ def victory(player: Player, enemy: Enemy):
 # MAIN FUNCTION
 #######################################################
 
+def use_potion(player: Player, enemy: Enemy) -> bool:
+    """Use one owned potion during battle.
+
+    Returns True when a potion was successfully used.
+    """
+    print("\nPotions:")
+    print(f'1. Healing Potion x{player.healing_potions}')
+    print(f'2. Poison Potion x{player.poison_potions}')
+    print("3. Cancel")
+
+    choice = input()
+
+    while choice not in ("1", "2", "3"):
+        print("Please enter 1, 2, or 3.")
+        choice = input()
+
+    if choice == "1":
+        if player.healing_potions <= 0:
+            print("You do not have a Healing Potion.")
+            return False
+
+        if player.health >= player.max_health:
+            print("Your health is already full.")
+            return False
+
+        old_health = player.health
+        player.healing_potions -= 1
+        player.heal(HEALING_POTION_HEAL)
+        print(f"You used a Healing Potion and restored {player.health - old_health} health.")
+        print(f"Your health is now {player.health}/{player.max_health}.")
+        return True
+
+    if choice == "2":
+        if player.poison_potions <= 0:
+            print("You do not have a Poison Potion.")
+            return False
+
+        player.poison_potions -= 1
+        print(
+            f"You used a Poison Potion. {enemy.name} is poisoned for "
+            f"{POISON_POTION_ROUNDS} rounds and will take "
+            f"{POISON_POTION_DAMAGE} damage per round."
+        )
+        # The caller adds the poison effect to the active battle.
+        return True
+
+    return False
+
+
 def battle(player: Player):
-    """
-    Run one complete battle encounter.
-
-    The function should:
-    1. Create an Enemy named "Clarg'ar" with:
-       - 6 health
-       - minimum damage of 1
-       - maximum damage of 3
-    2. Ask the player once whether they want to fight or run.
-    3. If the player runs:
-       - call flee()
-       - end the battle
-    4. If the player fights:
-       - repeatedly play Rock-Paper-Scissors rounds
-       - apply the result of each round
-       - check whether the player or enemy has been defeated
-    5. If the player chooses to fight, continue until either the player or enemy has health of 0 or less.
-    6. If the player is defeated, call defeat().
-    7. If the enemy is defeated, call victory().
-    8. Pause before returning to the town.
-
-    Args:
-        player: The Player object representing the current player.
-    """
-
-    # Create the enemy for this battle.
+    """Run one complete battle encounter with potion support."""
     enemy = Enemy(
         name="Clarg'ar",
         health=6,
@@ -388,49 +422,243 @@ def battle(player: Player):
         max_damage=3
     )
 
-    # Ask the player whether they want to fight or run.
     fight_run_choice = fight_or_run(player, enemy)
 
-    # Start by assuming that the fight is still going
-    # and that there is no winner yet.
+    if fight_run_choice == "2":
+        flee()
+        input("Press Enter to continue...")
+        return
+
     fights_over = False
     winner = ""
+    poison_rounds_remaining = 0
 
-    # Continue until the battle ends.
     while not fights_over:
+        print("\nWhat will you do?")
+        print("1. Fight")
+        print("2. Use a potion")
+        print("3. Run")
+        action = input()
 
-        # Choice "1" means fight.
-        if fight_run_choice == "1":
+        while action not in ("1", "2", "3"):
+            print("Please enter 1, 2, or 3.")
+            action = input()
 
-            # Play one RPS round.
-            rps_outcome = rps(player, enemy)
-
-            # Apply damage based on the outcome.
-            handle_outcome(rps_outcome, player, enemy)
-
-        # Choice "2" means run.
-        elif fight_run_choice == "2":
-
-            # Display the flee message.
+        if action == "3":
             flee()
+            return
 
-            # End the battle loop.
-            fights_over = True
-            break
+        round_completed = False
 
-        # Check whether either character has reached zero health.
+        if action == "1":
+            rps_outcome = rps(player, enemy)
+            handle_outcome(rps_outcome, player, enemy)
+            round_completed = True
+
+        elif action == "2":
+            print("\nPotions:")
+            print(f"1. Healing Potion x{player.healing_potions}")
+            print(f"2. Poison Potion x{player.poison_potions}")
+            print("3. Cancel")
+            potion_choice = input()
+
+            while potion_choice not in ("1", "2", "3"):
+                print("Please enter 1, 2, or 3.")
+                potion_choice = input()
+
+            if potion_choice == "3":
+                continue
+
+            if potion_choice == "1":
+                if player.healing_potions <= 0:
+                    print("You do not have a Healing Potion.")
+                    continue
+                if player.health >= player.max_health:
+                    print("Your health is already full.")
+                    continue
+
+                old_health = player.health
+                player.healing_potions -= 1
+                player.heal(HEALING_POTION_HEAL)
+                restored = player.health - old_health
+                print(f"You used a Healing Potion and restored {restored} health.")
+                print(f"Your health is now {player.health}/{player.max_health}.")
+                round_completed = True
+
+            elif potion_choice == "2":
+                if player.poison_potions <= 0:
+                    print("You do not have a Poison Potion.")
+                    continue
+
+                player.poison_potions -= 1
+                poison_rounds_remaining = POISON_POTION_ROUNDS
+                print(
+                    f"You used a Poison Potion. {enemy.name} is poisoned for "
+                    f"{POISON_POTION_ROUNDS} rounds."
+                )
+                round_completed = True
+
+        # Poison deals its damage once per completed round while active.
+        if round_completed and poison_rounds_remaining > 0 and enemy.health > 0:
+            enemy.take_damage(POISON_POTION_DAMAGE)
+            poison_rounds_remaining -= 1
+            print(
+                f"Poison deals {POISON_POTION_DAMAGE} damage to {enemy.name}! "
+                f"{poison_rounds_remaining} poison round(s) remaining."
+            )
+
         fights_over, winner = check_if_win_or_dead(player, enemy)
 
-        # Pause between rounds if the battle is still going.
         if not fights_over:
             input("Press Enter to continue...")
 
-    # Handle the final result.
-    if winner == "Enemy":
+    if winner == "enemy":
         defeat()
-
     elif winner == "player":
         victory(player, enemy)
 
-    # Pause before returning to town.
+    input("Press Enter to continue...")
+
+
+def boss_battle(player: Player):
+    """Run the next boss fight in the three-boss progression."""
+    boss_number = player.bosses_defeated
+
+    if boss_number >= 3:
+        print("All bosses have been defeated")
+        input("Press Enter to continue...")
+        return
+
+    boss_data = [
+        ("Toyota", 20, 2, 4),
+        ("Honda", 20, 5, 8),
+        ("Nissan", 50, 5, 8),
+    ]
+    name, health, min_damage, max_damage = boss_data[boss_number]
+
+    enemy = Enemy(
+        name=name,
+        health=health,
+        min_damage=min_damage,
+        max_damage=max_damage,
+    )
+
+    print(f"\nBoss fight: {enemy.name} approaches!")
+    fight_run_choice = fight_or_run(player, enemy)
+
+    if fight_run_choice == "2":
+        flee()
+        input("Press Enter to continue...")
+        return
+
+    fights_over = False
+    winner = ""
+    poison_rounds_remaining = 0
+
+    while not fights_over:
+        print("\nWhat will you do?")
+        print("1. Fight")
+        print("2. Use a potion")
+        print("3. Run")
+        action = input()
+
+        while action not in ("1", "2", "3"):
+            print("Please enter 1, 2, or 3.")
+            action = input()
+
+        if action == "3":
+            flee()
+            return
+
+        round_completed = False
+
+        if action == "1":
+            rps_outcome = rps(player, enemy)
+            handle_outcome(rps_outcome, player, enemy)
+            round_completed = True
+
+        elif action == "2":
+            print("\nPotions:")
+            print(f"1. Healing Potion x{player.healing_potions}")
+            print(f"2. Poison Potion x{player.poison_potions}")
+            print("3. Cancel")
+            potion_choice = input()
+
+            while potion_choice not in ("1", "2", "3"):
+                print("Please enter 1, 2, or 3.")
+                potion_choice = input()
+
+            if potion_choice == "3":
+                continue
+
+            if potion_choice == "1":
+                if player.healing_potions <= 0:
+                    print("You do not have a Healing Potion.")
+                    continue
+                if player.health >= player.max_health:
+                    print("Your health is already full.")
+                    continue
+
+                old_health = player.health
+                player.healing_potions -= 1
+                player.heal(HEALING_POTION_HEAL)
+                restored = player.health - old_health
+                print(f"You used a Healing Potion and restored {restored} health.")
+                print(f"Your health is now {player.health}/{player.max_health}.")
+                round_completed = True
+
+            elif potion_choice == "2":
+                if player.poison_potions <= 0:
+                    print("You do not have a Poison Potion.")
+                    continue
+
+                player.poison_potions -= 1
+                poison_rounds_remaining = POISON_POTION_ROUNDS
+                print(
+                    f"You used a Poison Potion. {enemy.name} is poisoned for "
+                    f"{POISON_POTION_ROUNDS} rounds."
+                )
+                round_completed = True
+
+        if round_completed and poison_rounds_remaining > 0 and enemy.health > 0:
+            enemy.take_damage(POISON_POTION_DAMAGE)
+            poison_rounds_remaining -= 1
+            print(
+                f"Poison deals {POISON_POTION_DAMAGE} damage to {enemy.name}! "
+                f"{poison_rounds_remaining} poison round(s) remaining."
+            )
+
+        fights_over, winner = check_if_win_or_dead(player, enemy)
+
+        if not fights_over:
+            input("Press Enter to continue...")
+
+    if winner == "enemy":
+        defeat()
+        return
+
+    print()
+    print(f"You defeated {enemy.name}!")
+
+    if boss_number < 2:
+        reward = random.randint(
+            BOSS_REGULAR_REWARD_LOW,
+            BOSS_REGULAR_REWARD_HIGH,
+        )
+    else:
+        reward = random.randint(
+            FINAL_BOSS_REWARD_LOW,
+            FINAL_BOSS_REWARD_HIGH,
+        )
+
+    player.money += reward
+    player.bosses_defeated += 1
+
+    digit = random.randint(0, 9)
+    player.boss_codes.append(digit)
+
+    print(f"You earned {reward} gold!")
+    print(f"As {enemy.name} falls, they whisper a number: {digit}")
+    print("You sense this number is part of a greater secret...")
+
     input("Press Enter to continue...")

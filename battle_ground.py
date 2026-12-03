@@ -281,7 +281,7 @@ def rps(player: Player, enemy: Enemy) -> int:
     # Validate the player's choice.
     while player_rps_choice not in VALID_RPS_CHOICES:
         print(RPS_REPEAT_MESSAGE)
-        player_rps_choice = input()
+        player_rps_choice = int(input())
 
     # The player's input is currently a string.
     # Convert it to an integer.

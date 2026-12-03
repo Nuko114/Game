@@ -1,0 +1,1 @@
+python -m pip install pygame-ce==2.5.8

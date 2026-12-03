@@ -11,6 +11,10 @@ from text import (
 )
 
 from game_utils import Player
+import music
+
+# Start the menu song as soon as the game opens.
+music.play_menu()
 
 
 def display_stats(player: Player):
@@ -121,6 +125,9 @@ def chose_what_to_do(player: Player) -> str:
         - "6" to load a saved game
         - "exit" for quitting
     """
+
+    # Loop the menu song again if a fight stopped it.
+    music.play_menu()
 
     # First, display the player's stats and inventory.
     display_stats(player)

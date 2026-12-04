@@ -7,11 +7,16 @@ import pygame
 
 SOUND_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sounds")
 MENU_SONG = "main_menu.ogg"
+FIGHT_SONG = "fight_music.ogg"
+
+# Volume goes from 0.0 (silent) to 1.0 (full).
+MENU_VOLUME = 1.0
+FIGHT_VOLUME = 0.5
 
 current_song = None
 
 
-def play_song(filename: str):
+def play_song(filename: str, volume: float):
     """Loop a song forever. Does nothing if it is already playing."""
     global current_song
 
@@ -21,6 +26,7 @@ def play_song(filename: str):
     try:
         pygame.mixer.init()
         pygame.mixer.music.load(os.path.join(SOUND_FOLDER, filename))
+        pygame.mixer.music.set_volume(volume)
         pygame.mixer.music.play(-1)  # -1 means loop forever
         current_song = filename
     except (pygame.error, FileNotFoundError) as error:
@@ -29,7 +35,11 @@ def play_song(filename: str):
 
 
 def play_menu():
-    play_song(MENU_SONG)
+    play_song(MENU_SONG, MENU_VOLUME)
+
+
+def play_fight():
+    play_song(FIGHT_SONG, FIGHT_VOLUME)
 
 
 def stop():

@@ -25,8 +25,6 @@ from constants import (
     BOSS_REGULAR_REWARD_HIGH,
     FINAL_BOSS_REWARD_LOW,
     FINAL_BOSS_REWARD_HIGH,
-    BLEED_DAMAGE,
-    BLEED_ROUNDS,
 )
 
 
@@ -416,116 +414,8 @@ def use_potion(player: Player, enemy: Enemy) -> bool:
     return False
 
 
-def purple(text: str) -> str:
-    """Return text wrapped in purple ANSI color codes."""
-    return f"\033[95m{text}\033[0m"
-
-
-def get_weapon_name(weapon_key: str) -> str:
-    """Return a display name for a weapon key."""
-    names = {
-        "none": "None (fists)",
-        "iron_blade": "Iron Blade",
-        "war_hammer": "War Hammer",
-        "shadow_dagger": "Shadow Dagger",
-    }
-    return names.get(weapon_key, "Unknown")
-
-
-def show_enemy_status(enemy: Enemy, poison_rounds: int, bleed_rounds: int):
-    """Display the enemy's current health and active effects."""
-    print(f"\n--- Enemy Status ---")
-    print(f"Name:   {enemy.name}")
-    print(f"Health: {enemy.health}")
-    effects = []
-    if poison_rounds > 0:
-        effects.append(f"Poisoned ({poison_rounds} round(s) left)")
-    if bleed_rounds > 0:
-        effects.append(f"Bleeding ({bleed_rounds} round(s) left)")
-    if effects:
-        print("Effects: " + ", ".join(effects))
-    else:
-        print("Effects: None")
-    print("--------------------")
-
-
-def view_and_equip(player: Player):
-    """Show owned weapons and let the player equip one."""
-    print("\n--- Your Weapons ---")
-    options = []
-
-    if player.has_iron_blade:
-        marker = " (equipped)" if player.equipped_weapon == "iron_blade" else ""
-        print(f"1. {purple('Iron Blade')}{marker} - Slashing, causes Bleed")
-        options.append("1")
-    else:
-        print("1. Iron Blade (not owned)")
-
-    if player.has_war_hammer:
-        marker = " (equipped)" if player.equipped_weapon == "war_hammer" else ""
-        print(f"2. War Hammer{marker} - Blunt, hits harder")
-        options.append("2")
-    else:
-        print("2. War Hammer (not owned)")
-
-    if player.has_shadow_dagger:
-        marker = " (equipped)" if player.equipped_weapon == "shadow_dagger" else ""
-        print(f"3. {purple('Shadow Dagger')}{marker} - Special, higher min damage")
-        options.append("3")
-    else:
-        print("3. Shadow Dagger (not owned)")
-
-    print("4. Unequip (fight with fists)")
-    print("5. Cancel")
-    print(f"\nCurrently equipped: {get_weapon_name(player.equipped_weapon)}")
-
-    choice = input("\nChoose a weapon to equip (or 5 to cancel): ")
-    while choice not in ("1", "2", "3", "4", "5"):
-        print("Please enter 1-5.")
-        choice = input()
-
-    if choice == "1":
-        if player.has_iron_blade:
-            player.equipped_weapon = "iron_blade"
-            print(purple("You equipped the Iron Blade!"))
-        else:
-            print("You do not own an Iron Blade.")
-    elif choice == "2":
-        if player.has_war_hammer:
-            player.equipped_weapon = "war_hammer"
-            print("You equipped the War Hammer!")
-        else:
-            print("You do not own a War Hammer.")
-    elif choice == "3":
-        if player.has_shadow_dagger:
-            player.equipped_weapon = "shadow_dagger"
-            print(purple("You equipped the Shadow Dagger!"))
-        else:
-            print("You do not own a Shadow Dagger.")
-    elif choice == "4":
-        player.equipped_weapon = "none"
-        print("You unequipped your weapon.")
-    else:
-        print("Cancelled.")
-
-
-def calculate_player_damage(player: Player) -> int:
-    """Calculate damage based on equipped weapon."""
-    min_dmg = player.min_damage
-    max_dmg = player.max_damage
-
-    if player.equipped_weapon == "war_hammer":
-        # Blunt weapons hit harder
-        max_dmg += 3
-    elif player.equipped_weapon == "shadow_dagger":
-        # Special dagger raises minimum damage
-        min_dmg += 2
-
-    return random.randint(min_dmg, max_dmg)
-
-
 def battle(player: Player):
-    """Run one complete battle encounter with potion support and weapons."""
+    """Run one complete battle encounter with potion support."""
     enemy = Enemy(
         name="Clarg'ar",
         health=6,
@@ -540,61 +430,32 @@ def battle(player: Player):
         input("Press Enter to continue...")
         return
 
-    music.stop()
+    music.play_fight()
 
     fights_over = False
     winner = ""
     poison_rounds_remaining = 0
-    bleed_rounds_remaining = 0
 
     while not fights_over:
         print("\nWhat will you do?")
         print("1. Fight")
         print("2. Use a potion")
-        print("3. View Inventory / Equip Weapon")
-        print("4. Check Enemy Status")
-        print("5. Run")
+        print("3. Run")
         action = input()
 
-        while action not in ("1", "2", "3", "4", "5"):
-            print("Please enter 1, 2, 3, 4, or 5.")
+        while action not in ("1", "2", "3"):
+            print("Please enter 1, 2, or 3.")
             action = input()
 
-        if action == "5":
+        if action == "3":
             flee()
             return
-
-        if action == "4":
-            show_enemy_status(enemy, poison_rounds_remaining, bleed_rounds_remaining)
-            continue
-
-        if action == "3":
-            view_and_equip(player)
-            continue
 
         round_completed = False
 
         if action == "1":
             rps_outcome = rps(player, enemy)
-
-            if rps_outcome == 1:
-                # Player wins the RPS round — use weapon-based damage
-                dmg_amount = calculate_player_damage(player)
-                print(f"You deal {dmg_amount} damage to the enemy!")
-                enemy.take_damage(dmg_amount)
-
-                # Iron Blade applies Bleed
-                if player.equipped_weapon == "iron_blade":
-                    bleed_rounds_remaining = BLEED_ROUNDS
-                    print(purple(f"Iron Blade cuts deep! {enemy.name} is Bleeding for {BLEED_ROUNDS} rounds!"))
-
-            elif rps_outcome == 2:
-                # Enemy wins
-                dmg_amount = random.randint(enemy.min_damage, enemy.max_damage)
-                print(f"You take {dmg_amount} damage!")
-                player.take_damage(dmg_amount)
-
-            # Draw does nothing
+            handle_outcome(rps_outcome, player, enemy)
             round_completed = True
 
         elif action == "2":
@@ -640,25 +501,14 @@ def battle(player: Player):
                 )
                 round_completed = True
 
-        # Apply DoT effects after a completed combat/potion round
-        if round_completed and enemy.health > 0:
-            if poison_rounds_remaining > 0:
-                enemy.take_damage(POISON_POTION_DAMAGE)
-                poison_rounds_remaining -= 1
-                print(
-                    f"Poison deals {POISON_POTION_DAMAGE} damage to {enemy.name}! "
-                    f"{poison_rounds_remaining} poison round(s) remaining."
-                )
-
-            if bleed_rounds_remaining > 0:
-                enemy.take_damage(BLEED_DAMAGE)
-                bleed_rounds_remaining -= 1
-                print(
-                    purple(
-                        f"Bleed deals {BLEED_DAMAGE} damage to {enemy.name}! "
-                        f"{bleed_rounds_remaining} bleed round(s) remaining."
-                    )
-                )
+        # Poison deals its damage once per completed round while active.
+        if round_completed and poison_rounds_remaining > 0 and enemy.health > 0:
+            enemy.take_damage(POISON_POTION_DAMAGE)
+            poison_rounds_remaining -= 1
+            print(
+                f"Poison deals {POISON_POTION_DAMAGE} damage to {enemy.name}! "
+                f"{poison_rounds_remaining} poison round(s) remaining."
+            )
 
         fights_over, winner = check_if_win_or_dead(player, enemy)
 
@@ -709,52 +559,27 @@ def boss_battle(player: Player):
     fights_over = False
     winner = ""
     poison_rounds_remaining = 0
-    bleed_rounds_remaining = 0
 
     while not fights_over:
         print("\nWhat will you do?")
         print("1. Fight")
         print("2. Use a potion")
-        print("3. View Inventory / Equip Weapon")
-        print("4. Check Enemy Status")
-        print("5. Run")
+        print("3. Run")
         action = input()
 
-        while action not in ("1", "2", "3", "4", "5"):
-            print("Please enter 1, 2, 3, 4, or 5.")
+        while action not in ("1", "2", "3"):
+            print("Please enter 1, 2, or 3.")
             action = input()
 
-        if action == "5":
+        if action == "3":
             flee()
             return
-
-        if action == "4":
-            show_enemy_status(enemy, poison_rounds_remaining, bleed_rounds_remaining)
-            continue
-
-        if action == "3":
-            view_and_equip(player)
-            continue
 
         round_completed = False
 
         if action == "1":
             rps_outcome = rps(player, enemy)
-
-            if rps_outcome == 1:
-                dmg_amount = calculate_player_damage(player)
-                print(f"You deal {dmg_amount} damage to the enemy!")
-                enemy.take_damage(dmg_amount)
-
-                if player.equipped_weapon == "iron_blade":
-                    bleed_rounds_remaining = BLEED_ROUNDS
-                    print(purple(f"Iron Blade cuts deep! {enemy.name} is Bleeding for {BLEED_ROUNDS} rounds!"))
-
-            elif rps_outcome == 2:
-                dmg_amount = random.randint(enemy.min_damage, enemy.max_damage)
-                print(f"You take {dmg_amount} damage!")
-                player.take_damage(dmg_amount)
-
+            handle_outcome(rps_outcome, player, enemy)
             round_completed = True
 
         elif action == "2":
@@ -800,24 +625,13 @@ def boss_battle(player: Player):
                 )
                 round_completed = True
 
-        if round_completed and enemy.health > 0:
-            if poison_rounds_remaining > 0:
-                enemy.take_damage(POISON_POTION_DAMAGE)
-                poison_rounds_remaining -= 1
-                print(
-                    f"Poison deals {POISON_POTION_DAMAGE} damage to {enemy.name}! "
-                    f"{poison_rounds_remaining} poison round(s) remaining."
-                )
-
-            if bleed_rounds_remaining > 0:
-                enemy.take_damage(BLEED_DAMAGE)
-                bleed_rounds_remaining -= 1
-                print(
-                    purple(
-                        f"Bleed deals {BLEED_DAMAGE} damage to {enemy.name}! "
-                        f"{bleed_rounds_remaining} bleed round(s) remaining."
-                    )
-                )
+        if round_completed and poison_rounds_remaining > 0 and enemy.health > 0:
+            enemy.take_damage(POISON_POTION_DAMAGE)
+            poison_rounds_remaining -= 1
+            print(
+                f"Poison deals {POISON_POTION_DAMAGE} damage to {enemy.name}! "
+                f"{poison_rounds_remaining} poison round(s) remaining."
+            )
 
         fights_over, winner = check_if_win_or_dead(player, enemy)
 

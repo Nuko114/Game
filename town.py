@@ -48,7 +48,7 @@ def display_stats(player: Player):
     # Display the player's current stats.
     # HINT: Look at the attributes available in the Player class.
     print(f"Money:      {player.money}")
-    print(f"Health:     {player.health}")
+    print(f"Health:     {player.health}/{player.max_health}")
     print(f"Min Damage: {player.min_damage}")
     print(f"Max Damage: {player.max_damage}")
 

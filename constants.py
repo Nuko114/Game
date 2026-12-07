@@ -50,3 +50,10 @@ BOSS_REGULAR_REWARD_LOW = 5
 BOSS_REGULAR_REWARD_HIGH = 10
 FINAL_BOSS_REWARD_LOW = 50
 FINAL_BOSS_REWARD_HIGH = 100
+
+# Minimum max_health required to challenge each boss (index 0, 1, 2)
+BOSS_HEALTH_REQUIREMENTS = [20, 30, 40]
+
+# Repeatable max-health upgrade
+VITALITY_TONIC_PRICE = 6
+VITALITY_TONIC_BONUS = 5

@@ -21,6 +21,8 @@ from constants import (
     IRON_BLADE_PRICE,
     WAR_HAMMER_PRICE,
     SHADOW_DAGGER_PRICE,
+    VITALITY_TONIC_PRICE,
+    VITALITY_TONIC_BONUS,
 )
 
 
@@ -158,6 +160,19 @@ def shop(player: Player):
                     print("Incorrect code. The vault remains locked.")
 
         elif choice == "11":
+            # Vitality Tonic: repeatable permanent max-health increase
+            if player.money >= VITALITY_TONIC_PRICE:
+                player.pay_gold(VITALITY_TONIC_PRICE)
+                player.update_max_health(VITALITY_TONIC_BONUS)
+                print("You drank a Vitality Tonic!")
+                print(
+                    f"Your maximum health increased by {VITALITY_TONIC_BONUS} "
+                    f"and is now {player.max_health}."
+                )
+            else:
+                print("You do not have enough gold.")
+
+        elif choice == "12":
             print("You left the shop.")
             still_shopping = False
 

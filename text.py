@@ -9,6 +9,7 @@ from constants import (
     IRON_BLADE_PRICE,
     WAR_HAMMER_PRICE,
     SHADOW_DAGGER_PRICE,
+    VITALITY_TONIC_PRICE,
 )
 
 ###############################################
@@ -203,8 +204,9 @@ Enter "7" for War Hammer                - {WAR_HAMMER_PRICE} gold
 Enter "8" for Shadow Dagger             - {SHADOW_DAGGER_PRICE} gold
 Enter "9" for Crown of the Three Hands  - {CROWN_PRICE} gold
 Enter "10" for the Vault                - requires 3-digit code
+Enter "11" for Vitality Tonic           - {VITALITY_TONIC_PRICE} gold (permanent +max HP)
 
-Enter "11" to leave the shop
+Enter "12" to leave the shop
 
 """
 
@@ -220,6 +222,7 @@ VALID_STORE_CHOICES = [
     "9",
     "10",
     "11",
+    "12",
 ]
 
 STORE_REPEAT_MESSAGE = """\
@@ -235,6 +238,7 @@ Enter "7" for War Hammer
 Enter "8" for Shadow Dagger
 Enter "9" for Crown of the Three Hands
 Enter "10" for the Vault
-Enter "11" to leave the shop
+Enter "11" for Vitality Tonic
+Enter "12" to leave the shop
 
 """

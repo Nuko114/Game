@@ -25,6 +25,7 @@ from constants import (
     BOSS_REGULAR_REWARD_HIGH,
     FINAL_BOSS_REWARD_LOW,
     FINAL_BOSS_REWARD_HIGH,
+    BOSS_HEALTH_REQUIREMENTS,
 )
 
 
@@ -524,7 +525,13 @@ def battle(player: Player):
 
 
 def boss_battle(player: Player):
-    """Run the next boss fight in the three-boss progression."""
+    """Run the next boss fight in the three-boss progression.
+
+    Bosses have higher health and damage than regular enemies.
+    All bosses enrage at 50% HP (permanent damage boost).
+    The final boss (Nissan) also recovers health on enrage and
+    can strike twice while enraged.
+    """
     boss_number = player.bosses_defeated
 
     if boss_number >= 3:
@@ -532,10 +539,23 @@ def boss_battle(player: Player):
         input("Press Enter to continue...")
         return
 
+    # Gate each boss behind a minimum max_health requirement
+    required_health = BOSS_HEALTH_REQUIREMENTS[boss_number]
+    if player.max_health < required_health:
+        print(
+            f"\nYou are not strong enough to face this boss yet.\n"
+            f"You need at least {required_health} max health "
+            f"(you have {player.max_health}).\n"
+            f"Buy Paper Armor or Vitality Tonics at the store to grow stronger."
+        )
+        input("Press Enter to continue...")
+        return
+
+    # Harder boss stats: (name, health, min_damage, max_damage)
     boss_data = [
-        ("Toyota", 20, 2, 4),
-        ("Honda", 20, 5, 8),
-        ("Nissan", 50, 5, 8),
+        ("Toyota", 32, 3, 6),
+        ("Honda", 42, 6, 10),
+        ("Nissan", 75, 7, 12),
     ]
     name, health, min_damage, max_damage = boss_data[boss_number]
 
@@ -545,6 +565,8 @@ def boss_battle(player: Player):
         min_damage=min_damage,
         max_damage=max_damage,
     )
+    boss_max_health = health
+    enraged = False
 
     print(f"\nBoss fight: {enemy.name} approaches!")
     fight_run_choice = fight_or_run(player, enemy)
@@ -580,6 +602,23 @@ def boss_battle(player: Player):
         if action == "1":
             rps_outcome = rps(player, enemy)
             handle_outcome(rps_outcome, player, enemy)
+
+            # Final boss unique mechanic: while enraged, a successful
+            # hit is followed by a second fury strike.
+            if (
+                boss_number == 2
+                and enraged
+                and rps_outcome == 2
+                and player.health > 0
+                and enemy.health > 0
+            ):
+                extra_dmg = random.randint(enemy.min_damage, enemy.max_damage)
+                print(
+                    f"{enemy.name} strikes again in fury for "
+                    f"{extra_dmg} damage!"
+                )
+                player.take_damage(extra_dmg)
+
             round_completed = True
 
         elif action == "2":
@@ -632,6 +671,31 @@ def boss_battle(player: Player):
                 f"Poison deals {POISON_POTION_DAMAGE} damage to {enemy.name}! "
                 f"{poison_rounds_remaining} poison round(s) remaining."
             )
+
+        # Enrage check: triggers the first time the boss falls to 50% HP.
+        if (
+            not enraged
+            and enemy.health > 0
+            and enemy.health <= boss_max_health // 2
+        ):
+            enraged = True
+            if boss_number == 2:
+                # Final boss: larger damage boost + one-time recovery.
+                enemy.min_damage += 4
+                enemy.max_damage += 6
+                heal_amount = 20
+                enemy.health = min(boss_max_health, enemy.health + heal_amount)
+                print(f"\n{enemy.name} ROARS in fury!")
+                print(
+                    f"{enemy.name} recovers {heal_amount} health "
+                    f"and becomes enraged!"
+                )
+                print(f"{enemy.name}'s attacks grow devastating!")
+            else:
+                enemy.min_damage += 3
+                enemy.max_damage += 4
+                print(f"\n{enemy.name} becomes enraged!")
+                print(f"{enemy.name}'s attacks grow stronger!")
 
         fights_over, winner = check_if_win_or_dead(player, enemy)
 

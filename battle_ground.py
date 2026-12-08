@@ -553,9 +553,9 @@ def boss_battle(player: Player):
 
     # Harder boss stats: (name, health, min_damage, max_damage)
     boss_data = [
-        ("Toyota", 32, 3, 6),
-        ("Honda", 42, 6, 10),
-        ("Nissan", 75, 7, 12),
+        ("Nightbringer", 32, 3, 6),
+        ("Black Rose", 42, 6, 10),
+        ("Spirit Crusher", 75, 7, 12),
     ]
     name, health, min_damage, max_damage = boss_data[boss_number]
 
@@ -576,7 +576,7 @@ def boss_battle(player: Player):
         input("Press Enter to continue...")
         return
 
-    music.stop()
+    music.play_boss()
 
     fights_over = False
     winner = ""

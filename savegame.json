@@ -1,0 +1,21 @@
+{
+  "name": "Joseph",
+  "max_health": 20,
+  "health": 10,
+  "money": 4,
+  "min_damage": 3,
+  "max_damage": 8,
+  "has_weighted_rock": false,
+  "has_paper_armor": false,
+  "has_sharpened_scissors": false,
+  "has_crown": false,
+  "healing_potions": 0,
+  "poison_potions": 0,
+  "bosses_defeated": 0,
+  "boss_codes": [],
+  "vault_unlocked": false,
+  "has_iron_blade": false,
+  "has_war_hammer": false,
+  "has_shadow_dagger": false,
+  "equipped_weapon": "none"
+}

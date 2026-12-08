@@ -8,10 +8,12 @@ import pygame
 SOUND_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sounds")
 MENU_SONG = "main_menu.ogg"
 FIGHT_SONG = "fight_music.ogg"
+BOSS_SONG = "bullets_for_bella_boss_theme.ogg"
 
 # Volume goes from 0.0 (silent) to 1.0 (full).
 MENU_VOLUME = 1.0
 FIGHT_VOLUME = 0.5
+BOSS_VOLUME = 0.5
 
 current_song = None
 
@@ -40,6 +42,9 @@ def play_menu():
 
 def play_fight():
     play_song(FIGHT_SONG, FIGHT_VOLUME)
+
+def play_boss():
+    play_song(BOSS_SONG, BOSS_VOLUME)
 
 
 def stop():

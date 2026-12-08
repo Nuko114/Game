@@ -8,6 +8,7 @@ import random
 
 from game_utils import Player, Enemy
 import music
+from achievements import record_victory
 from text import (
     FIGHT_RUN_MESSAGE,
     VALID_FIGHT_RUN_CHOICES,
@@ -298,7 +299,7 @@ def rps(player: Player, enemy: Enemy) -> int:
     # Determine who won the round.
     rps_outcome = determine_rps_winner(
         player_rps_choice,
-        enemy_rps_choice 
+        enemy_rps_choice
     )
 
     return rps_outcome
@@ -362,6 +363,8 @@ def victory(player: Player, enemy: Enemy):
 
     # Add the reward to the player's money.
     player.money += gold
+    # Track victory and check achievements.
+    record_victory(player)
 
 
 #######################################################
@@ -898,6 +901,9 @@ def boss_battle(player: Player):
 
     player.money += reward
     player.bosses_defeated += 1
+
+    # Track boss victory for achievements.
+    record_victory(player)
 
     digit = random.randint(0, 9)
     player.boss_codes.append(digit)

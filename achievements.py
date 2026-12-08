@@ -5,19 +5,19 @@
 ACHIEVEMENTS = {
     "First Blood": {
         "description": "Win your first battle",
-        "reward": 25
+        "reward": 1
     },
     "Warrior": {
         "description": "Win 5 battles",
-        "reward": 100
+        "reward": 3
     },
     "Survivor": {
         "description": "Win a battle with 10 health or less",
-        "reward": 75
+        "reward": 2
     },
     "Legend of the Three Hands": {
         "description": "Win 10 battles",
-        "reward": 250
+        "reward": 5
     }
 }
 

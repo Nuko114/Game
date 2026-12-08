@@ -12,6 +12,7 @@ from text import (
 
 from game_utils import Player
 import music
+from achievements import display_achievements
 
 # Start the menu song as soon as the game opens.
 music.play_menu()
@@ -93,7 +94,8 @@ def display_stats(player: Player):
 
         if player.poison_potions > 0:
             print(f"- Poison Potion x{player.poison_potions}")
-
+    # Display achievement progress.
+    display_achievements(player)
     # Pause before returning to the town menu.
     input("\nPress Enter to continue...")
 

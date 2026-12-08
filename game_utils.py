@@ -30,6 +30,10 @@ class Player:
         self.boss_codes = []  # digits received from defeated bosses (in order)
         self.vault_unlocked = False
 
+         # Achievement system
+        self.battles_won = 0
+        self.achievements = []
+
         # New weapons
         self.has_iron_blade = False
         self.has_war_hammer = False
@@ -75,6 +79,8 @@ class Player:
             "bosses_defeated": self.bosses_defeated,
             "boss_codes": list(self.boss_codes),
             "vault_unlocked": self.vault_unlocked,
+            "battles_won": self.battles_won,
+            "achievements": self.achievements,
             "has_iron_blade": self.has_iron_blade,
             "has_war_hammer": self.has_war_hammer,
             "has_shadow_dagger": self.has_shadow_dagger,
@@ -101,6 +107,8 @@ class Player:
         player.bosses_defeated = data.get("bosses_defeated", 0)
         player.boss_codes = list(data.get("boss_codes", []))
         player.vault_unlocked = data.get("vault_unlocked", False)
+        player.battles_won = data.get("battles_won", 0)
+        player.achievements = data.get("achievements", [])
         player.has_iron_blade = data.get("has_iron_blade", False)
         player.has_war_hammer = data.get("has_war_hammer", False)
         player.has_shadow_dagger = data.get("has_shadow_dagger", False)

@@ -576,7 +576,7 @@ def boss_battle(player: Player):
         input("Press Enter to continue...")
         return
 
-    music.stop()
+    music.play_boss()
 
     fights_over = False
     winner = ""

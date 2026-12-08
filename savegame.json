@@ -1,21 +1,32 @@
 {
   "name": "Joseph",
-  "max_health": 20,
-  "health": 10,
-  "money": 4,
+  "max_health": 100,
+  "health": 13,
+  "money": 1000052,
   "min_damage": 3,
   "max_damage": 8,
   "has_weighted_rock": false,
-  "has_paper_armor": false,
+  "has_paper_armor": true,
   "has_sharpened_scissors": false,
   "has_crown": false,
   "healing_potions": 0,
   "poison_potions": 0,
-  "bosses_defeated": 0,
-  "boss_codes": [],
-  "vault_unlocked": false,
+  "bosses_defeated": 3,
+  "boss_codes": [
+    3,
+    6,
+    0
+  ],
+  "vault_unlocked": true,
+  "battles_won": 22,
+  "achievements": [
+    "First Blood",
+    "Survivor",
+    "Warrior",
+    "Legend of the Three Hands"
+  ],
   "has_iron_blade": false,
   "has_war_hammer": false,
-  "has_shadow_dagger": false,
-  "equipped_weapon": "none"
+  "has_shadow_dagger": true,
+  "equipped_weapon": "shadow_dagger"
 }
